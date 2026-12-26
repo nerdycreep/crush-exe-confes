@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>crush.exe</title><link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;text-align:center;min-height:100vh}main{max-width:420px;margin:auto;padding:20px 16px 90px}h1,h2{line-height:1.3}button{font:inherit;cursor:pointer;margin:4px;padding:8px 18px}body{background:#000 radial-gradient(#ff2e8833,#000 70%);color:#111;font:21px/1.3 VT323,monospace}section{background:#c6c3cc;border:3px outset #eee;padding:4px 4px 16px;margin-top:20px;box-shadow:8px 8px 0 #ff2e88}h2{margin:0 0 12px;padding:4px 10px;background:linear-gradient(90deg,#150015,#c2186a);color:#fff;font-size:22px;font-weight:400;text-align:left}p{padding:0 10px}button{background:#c6c3cc;border:3px outset #fff}#desk{height:330px;position:relative;background:#14101c;overflow:hidden}.pop{position:absolute;width:210px;background:#c6c3cc;border:3px outset #eee}.pop b{display:block;background:#c2186a;color:#fff}.pop p{margin:6px}progress{width:90%;height:24px;accent-color:#c2186a}#bsod{background:#0b1fa8;color:#fff;border-color:#fff}</style></head><body>
+<script>
+/* ===== EDIT DI SINI AJA =====
+   Ubah tulisan DI DALAM tanda kutip "...". Jangan hapus kutip atau komanya. */
+const THEIR = "(nama doi)";
+const YOURS = "@gaanggers";
+const PHOTO = "photo1.jpg";
+
+// 5 alasan (muncul di pop-up, bikin pendek aja)
+const R = [
+  "the way you light up talking about random things",
+  "how you look out for people without announcing it",
+  "how five minutes with you turns into two hours",
+  "how you make bad days feel lighter",
+  "how you’re completely yourself",
+];
+
+// isi surat, satu baris = satu paragraf
+const SURAT = [
+  "ok, i can’t delete it.",
+  THEIR + ", i really, really like you. i’ve tried acting normal. it crashed everything.",
+];
+
+// pertanyaan nembak & tulisan setelah dia jawab
+const TANYA = "be mine?";
+const SELESAI = "virus accepted. we’re official now ♥";
+/* ===== SAMPAI SINI ===== */
+</script>
+<main><section><h2>WARNING.exe</h2><p>a virus called <b>crush.exe</b> has infected my computer.<br>the source: <b class="them"></b>.</p><button class="go">run diagnostics</button></section><section hidden><h2>MSN Messenger</h2><div id="ch" style="background:#fff;margin:0 8px;padding:8px;text-align:left;min-height:170px"></div><div id="op"></div><button class="go" id="g1" hidden>open mixtape</button></section><section hidden><h2>mixtape_4_you</h2><p>tap PLAY when the block is inside the pink zone. land 3 beats.</p><div style="position:relative;height:34px;margin:0 10px;background:#14101c"><i style="position:absolute;left:38%;width:24%;height:100%;background:#c2186a"></i><i id="bl" style="position:absolute;width:6%;height:100%;background:#fff"></i></div><p id="bt">0 / 3</p><button id="play">PLAY</button><button class="go" id="g2" hidden>run virus scan</button></section><section hidden><h2>close all pop-ups</h2><div id="desk"></div><p id="left"></p><button class="go" id="n1" hidden>delete feelings</button></section><section hidden><h2>deleting feelings…</h2><progress id="bar" max="100" value="0"></progress><p id="st">mash the button. hurry.</p><button id="del">DELETE</button><button class="go" id="n2" hidden>open the error log</button></section><section hidden><h2>my_favorite.jpg</h2><div id="ph" style="margin:0 10px;aspect-ratio:1;border:3px inset #fff;background:#14101c;color:#fff;display:grid;place-items:center;overflow:hidden">[ photo goes here ]</div><p>found 1 file i can’t stop opening.</p><button class="go">open error log</button></section><section hidden><h2>error_log.txt</h2><div id="surat"></div><p>— <span class="me"></span></p><button class="go">restart</button></section><section hidden id="bsod"><h2>system needs an answer</h2><p id="q">be mine?</p><button class="y">yes</button><button class="y">OK (also yes)</button></section></main><script>
+const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q),S=$$("section");let n=0;
+const go=()=>{S[n].hidden=true;S[++n].hidden=false;scrollTo(0,0)};
+$$(".them").forEach(e=>e.textContent=THEIR);$$(".me").forEach(e=>e.textContent=YOURS);$$(".go").forEach(b=>b.onclick=go);
+let left=R.length;R.forEach((r,i)=>{const d=document.createElement("div");d.className="pop";d.innerHTML="<b>reason_"+(i+1)+".exe</b><p></p><button>close</button>";d.querySelector("p").textContent=r.toLowerCase();d.style.cssText=`left:${i%2?32:3}%;top:${i*42}px`;$("#desk").append(d);d.querySelector("button").onclick=()=>{d.remove();$("#left").textContent=--left+" left";if(!left){$("#left").textContent="all closed. they’re saved in my head anyway.";$("#n1").hidden=false}}});
+let v=0;$("#del").onclick=()=>{v+=12;if(v>=96){v=100;$("#st").textContent="ERROR: feelings too big. file cannot be deleted.";$("#del").hidden=true;$("#n2").hidden=false}$("#bar").value=v};
+$$(".y").forEach(b=>b.onclick=()=>{$("#q").textContent=SELESAI;$$(".y").forEach(x=>x.hidden=true)});const C=[["xX_"+YOURS+"_Xx: u up?",["yea","who is this"]],["i made u something. dont laugh",["ok i wont","no promises"]],["also my pc is acting weird since i met u",["weird how","thats on u"]]];let c=0;
+function say(t){const p=document.createElement("div");p.textContent=t;$("#ch").append(p)}
+function turn(){say(C[c][0]);$("#op").textContent="";C[c][1].forEach(o=>{const b=document.createElement("button");b.textContent=o;$("#op").append(b);b.onclick=()=>{say("you: "+o);if(++c<C.length)turn();else{$("#op").textContent="";$("#g1").hidden=false}}})}turn();
+let pos=0,d=1,hit=0;setInterval(()=>{pos+=d*1.6;if(pos>=94||pos<=0)d=-d;$("#bl").style.left=pos+"%"},30);
+$("#play").onclick=()=>{if(pos>33&&pos<61){$("#bt").textContent=++hit+" / 3";if(hit==3){$("#play").hidden=true;$("#g2").hidden=false;$("#bt").textContent="track unlocked: every song is about you."}}else $("#bt").textContent="skipped. "+hit+" / 3"};
+if(PHOTO){const m=new Image();m.src=PHOTO;m.alt="favorite photo";m.style.cssText="width:100%;height:100%;object-fit:cover";$("#ph").textContent="";$("#ph").append(m)}
+$("#q").textContent=TANYA;SURAT.forEach(t=>{const p=document.createElement("p");p.textContent=t;$("#surat").append(p)});
+</script></body></html>
